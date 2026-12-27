@@ -1,0 +1,21 @@
+frequency,currency,calendar,window,transform,nobs,rows_compared,longest_searched,longest_estimable,sic,aic
+Daily,USD,Nulls preserved,Pre-war,USD levels,1921,1912,8,8,4,7
+Daily,USD,"Nulls preserved, day dropped",Pre-war,USD levels,1920,1911,8,8,2,7
+Daily,USD,"Nulls preserved, day dropped",Pre-war,Log levels,1920,1911,8,8,3,8
+Weekly,USD,Nulls preserved,Pre-war,USD levels,375,366,8,8,1,5
+Weekly,USD,"Nulls preserved, day dropped",Pre-war,USD levels,374,365,8,8,1,3
+Weekly,USD,"Nulls preserved, day dropped",Pre-war,Log levels,374,365,8,8,3,5
+Daily,USD,Nulls preserved,Post-break,USD levels,194,185,8,8,1,5
+Daily,USD,Nulls preserved,Post-break,Log levels,194,185,8,8,1,1
+Weekly,USD,Nulls preserved,Post-break,USD levels,38,29,8,7,7,7
+Weekly,USD,Nulls preserved,Post-break,Log levels,38,29,8,7,0,7
+Daily,CNY,Nulls preserved,Pre-war,CNY levels,1921,1912,8,8,4,7
+Daily,CNY,"Nulls preserved, day dropped",Pre-war,CNY levels,1920,1911,8,8,3,7
+Daily,CNY,"Nulls preserved, day dropped",Pre-war,Log levels,1920,1911,8,8,3,8
+Weekly,CNY,Nulls preserved,Pre-war,CNY levels,375,366,8,8,1,5
+Weekly,CNY,"Nulls preserved, day dropped",Pre-war,CNY levels,374,365,8,8,1,3
+Weekly,CNY,"Nulls preserved, day dropped",Pre-war,Log levels,374,365,8,8,3,4
+Daily,CNY,Nulls preserved,Post-break,CNY levels,194,185,8,8,1,5
+Daily,CNY,Nulls preserved,Post-break,Log levels,194,185,8,8,1,1
+Weekly,CNY,Nulls preserved,Post-break,CNY levels,38,29,8,7,7,7
+Weekly,CNY,Nulls preserved,Post-break,Log levels,38,29,8,7,0,7

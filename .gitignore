@@ -1,0 +1,44 @@
+# Data: never committed
+data/raw/
+data/interim/
+data/processed/
+data/frozen/
+
+# Copyrighted papers, reading notes, textbooks and answer keys: local only.
+# The two folders under docs/learning/ belong to the original study. Their
+# patterns stay, so that a local copy placed here can never be committed.
+docs/papers/precedented_papers/
+docs/papers/paper_summaries/
+docs/learning/text_books/
+docs/learning/keys/
+
+# Reference reports used as layout templates: local only
+reports/references/
+
+# Environment and secrets
+.venv/
+.env
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
+
+# reports/thesis/thesis.pdf is committed, so that it can be read without Typst.
+# Rebuild it with `uv run reports/build_thesis.py`, which fixes the timestamp.
+# The version for double-sided printing and the copy with the student ID are not committed.
+reports/thesis/thesis-duplex.pdf
+reports/thesis/thesis-submission.pdf
+
+# Run logs: the directory is committed, its contents are not, except the
+# manifest with the sha256 of every downloaded file (D-012)
+data/log/*
+!data/log/.gitkeep
+!data/log/MANIFEST.csv

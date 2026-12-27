@@ -1,0 +1,7 @@
+{
+  "dsp_draws": 2000,
+  "dsp_length": 20,
+  "dsp_max_lag": 5,
+  "dsp_seed": 20260925,
+  "dsp_trials": 1000
+}
