@@ -1,58 +1,93 @@
-# crude-oil-signal-processing
+# Crude oil futures as signals recorded on different clocks
 
-Bachelor thesis: **Time-Domain Signal Processing and Cross-Correlation Analysis of Brent, WTI and Shanghai Crude Oil Futures.**
-Price cointegration and hedging risk before and after the 2026 Strait of Hormuz closure.
+Brent, WTI and Shanghai crude oil futures each get one settlement price per day, but not at the same time. The Atlantic
+settlement of a date comes more than eleven hours after the Shanghai one. This bachelor's thesis asks what such daily prices can
+show about the relation between the three markets before and after the closure of the Strait of Hormuz in 2026, and which
+patterns the settlement times create by themselves.
 
-Nguyen Dong Truong Duc, School of Electrical and Electronic Engineering, HUST. Supervisor: Dr. La Tai Anh.
+**[Read the thesis (PDF, 162 pages)](reports/thesis/thesis.pdf)**
 
-## The question
+*Time-Domain Signal Processing and Cross-Correlation Analysis of Brent, WTI and Shanghai Crude Oil Futures: Price Cointegration
+and Hedging Risk Before and After the 2026 Strait of Hormuz Closure.* Nguyen Dong Truong Duc, School of Electrical and
+Electronic Engineering, Hanoi University of Science and Technology. Supervisor: Dr. La Tai Anh.
 
-Shanghai and the Atlantic markets record the same news at different settlement times. What can daily settlements show about
-the relation between them, and which patterns can the settlement times create by themselves?
+## What it finds
 
-- **E1** How does the alignment of the records change the measured correlation, before and after the closure?
-- **E2** How reliable is that measurement on signals whose answer is known?
-- **E3** What risk is left on the dates a buyer holds, and how large an adjustment can the clocks create when there is none?
+![Correlation of daily returns at lags of -5 to +5 sessions. For Brent and for WTI, before and after the closure, the largest value is at a lag of one session.](reports/thesis/figures/F13_lag_profile.svg)
 
-The original hypotheses on cointegration, breaks, thresholds and hedging keep their tests and rules. Daily data do not identify
-how much of the measured adjustment comes from the clocks.
+A lag of +1 pairs the return of Shanghai with the Atlantic return of the session before. The gray bands hold 95 percent of
+the values expected from two unrelated series, the wide one for the short period after the closure. The data are divided at
+March 2, 2026.
 
-## Status
+| Daily data, March 26, 2018, to December 11, 2026 | Before the closure | After it |
+|---|:---:|:---:|
+| Correlation of Brent and Shanghai returns, same date | 0.16 | 0.21 |
+| The same, with Shanghai one session later | 0.60 | 0.63 |
+| Share of the variance of Shanghai returns removed by a daily Brent hedge | 2.7% | 4.5% |
+| Change of the Shanghai price per dollar of the previous day's price gap | $0.07 | $0.01 |
 
-A restructured version of an earlier thesis, with data to December 11, 2026. The text, the tables and
-[`reports/thesis/thesis.pdf`](reports/thesis/thesis.pdf) agree with each other. The plan is in
-[`docs/plan/RESTRUCTURE.md`](docs/plan/RESTRUCTURE.md), the settings in [`docs/plan/PROTOCOL.md`](docs/plan/PROTOCOL.md) and
-the decisions in [`docs/logs/restructure_log.md`](docs/logs/restructure_log.md).
+- **The lag does not show that Shanghai reacts late.** One simulated price, read at the two settlement times under assumed
+  trading volumes, also has its largest correlation at one session.
+- **The daily hedge looks weak**, because its effect equals the squared correlation on the same date. The settlement times are a
+  possible reason for that low correlation.
+- **A fall in Shanghai's adjustment is not established** (*p* = 0.16). In simulated prices where Shanghai never adjusts,
+  the settlement times alone create up to $0.06 in the settings that resemble the data.
+- **The gap between the prices had a higher mean after the closure**, by $3.02 per barrel against the 250 sessions before it. The
+  evidence was weaker with data to September 30, and the later data were added after the first results were known.
+- **Losses exceeded the limits set before the closure.** A buyer without a hedge passed the 95 percent limit on 30 of 183 days,
+  against about 9 expected.
+
+Daily prices do not settle whether the closure fragmented the market. Only prices taken at the same moment could separate a late
+reaction from a different clock.
 
 ## Run it
 
-Data are not in git. The results need the archive `raw-2026-12-26.zip`, which the author gives on request. Compare its
-SHA-256 with `data/log/MANIFEST.csv`, then unpack it into `data/raw/`. The archive of the 2022 validation is not given out, because
-FRED marks its gold index as needing approval for redistribution. `uv run -m src.ingest.download --validation` retrieves the three series.
+You need [uv](https://docs.astral.sh/uv/), which installs Python and the packages. The PDF also needs
+[Typst](https://typst.app/) 0.15 and the font Times New Roman.
+
+**Without the data.** The generated tables and figures are in the repository, so the tests and the PDF work on a fresh copy.
 
 ```bash
 uv sync
-uv run -m src.run_all                      # every stage, offline, about an hour
-uv run reports/build_thesis.py             # the PDF, needs Typst 0.15
-uv run pytest -q                           # reads no raw data
-uv run -m src.run_all --list               # the stages
-uv run -m src.run_all --stage lag_profile  # one stage, once the stages it reads have run
+uv run pytest -q                  # several minutes
+uv run reports/build_thesis.py    # writes reports/thesis/thesis.pdf
 ```
 
-`src.ingest.download` fetches a new vintage instead. Vendors revise their data, so its results can differ from the thesis.
+**With the data.** The vendors do not permit publishing the raw prices. The author gives the archive `raw-2026-12-26.zip` on
+request. Its SHA-256 must match the one in [`data/log/MANIFEST.csv`](data/log/MANIFEST.csv).
 
-## Layout
+```bash
+shasum -a 256 raw-2026-12-26.zip
+unzip raw-2026-12-26.zip -d data/raw
+uv run -m src.ingest.download --validation    # three more series, needs the network
+uv run -m src.run_all                         # all results, offline, about an hour
+```
+
+`uv run -m src.run_all --list` names the 35 stages, and `--stage lag_profile` runs one of them once its inputs exist. The three
+series fetched above serve the check on the invasion of Ukraine in 2022.
+
+`uv run -m src.ingest.download --sc-contracts` fetches new data instead of the archive. Vendors revise their prices, so the
+results can then differ from the thesis.
+
+## Find your way
 
 | Folder | Holds |
 |---|---|
-| `core_lib/` | General methods, each tested on a planted answer |
-| `src/` | The pipeline: ingest, description, cointegration, breaks, tar, robustness, risk, signals |
-| `tests/` | pytest, one file per module |
-| `reports/thesis/` | The Typst manuscript with its generated tables and figures |
-| `reports/baseline/` | The tables of the original study, cutoff September 30, 2026 |
-| `reports/pilot/` | The first draft of the signal analysis, kept as evidence |
-| `docs/` | Plan, protocol and logs |
+| [`core_lib/`](core_lib) | The methods, usable on any time series: lagged correlation, cointegration, structural breaks, threshold models, hedging |
+| [`src/`](src) | The pipeline from the raw files to the tables and figures |
+| [`tests/`](tests) | Tests on simulated data with a known answer, and checks that the text agrees with the tables |
+| [`reports/thesis/`](reports/thesis) | The text in Typst with its generated tables and figures |
+| [`reports/baseline/`](reports/baseline), [`reports/pilot/`](reports/pilot) | Results of the original study and the first draft of the signal analysis, kept for comparison |
+| [`docs/`](docs) | Plans and logs |
 
-[`ARCHITECTURE.md`](ARCHITECTURE.md) describes the data flow and every stage.
+To go deeper:
 
-MIT license, see [`LICENSE`](LICENSE).
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) follows a number from the vendor to the thesis and lists every stage.
+- [`docs/plan/PROTOCOL.md`](docs/plan/PROTOCOL.md) holds the settings of the signal analysis, written before it was run.
+- [`docs/logs/restructure_log.md`](docs/logs/restructure_log.md) records each decision, including those made after results were known.
+- The Conclusion of the thesis gives its limitations.
+
+This thesis extends an [earlier study](https://github.com/3gerberas/hormuz-oil-fragmentation) of the same markets, which ends on
+September 30, 2026, and has no signal analysis.
+
+The code is under the [MIT license](LICENSE).
