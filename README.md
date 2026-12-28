@@ -7,9 +7,9 @@ patterns the settlement times create by themselves.
 
 **[Read the thesis (PDF, 162 pages)](reports/thesis/thesis.pdf)**
 
-*Time-Domain Signal Processing and Cross-Correlation Analysis of Brent, WTI and Shanghai Crude Oil Futures: Price Cointegration
-and Hedging Risk Before and After the 2026 Strait of Hormuz Closure.* Nguyen Dong Truong Duc, School of Electrical and
-Electronic Engineering, Hanoi University of Science and Technology. Supervisor: Dr. La Tai Anh.
+*Time-Domain Signal Processing and Cross-Correlation Analysis of Brent, WTI and Shanghai Crude Oil Futures: Cointegration,
+Hedge Effectiveness and Residual Risk Before and After the 2026 Strait of Hormuz Closure.* Nguyen Dong Truong Duc, School of
+Electrical and Electronic Engineering, Hanoi University of Science and Technology. Supervisor: Dr. La Tai Anh.
 
 ## What it finds
 

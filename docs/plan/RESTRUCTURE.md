@@ -1,6 +1,6 @@
 # Restructuring plan, revision 3
 
-December 26, 2026. This replaces revision 2 ([`Time-Domain-Thesis-Plan.pdf`](Time-Domain-Thesis-Plan.pdf)) where the two differ. Everything not named here stays as in revision 2: the title, the four chapter titles, E1 to E3, the masks, the sign of the lag, the rule that no result is required to have a certain sign.
+December 26, 2026. This replaces revision 2 ([`Time-Domain-Thesis-Plan.pdf`](Time-Domain-Thesis-Plan.pdf)) where the two differ. Everything not named here stays as in revision 2: the title (its second line was changed on December 28, S-031), the four chapter titles, E1 to E3, the masks, the sign of the lag, the rule that no result is required to have a certain sign.
 
 ## 1. What changed from revision 2, and why
 

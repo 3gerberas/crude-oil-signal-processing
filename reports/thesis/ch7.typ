@@ -107,7 +107,7 @@ bootstrap samples in which that difference is zero or below.
 *Change in effectiveness.* The estimates rise in every row, so the fall is negative, but every interval includes zero. No fall is detected, and no rise is established, with the roll days dropped or kept. The Brent ratio from before the closure removes #pct(nums.hedge_brent_post_he_prewar_ratio) percent of the variance after it, and the WTI ratio #pct(nums.hedge_wti_post_he_prewar_ratio) percent, a little less than the ratios fitted there. A ratio that is fitted and judged on the
 same returns looks better than it is, especially in a short sample. If this error is larger after the closure, it could hide a small fall.
 
-*Risk that remains.* Effectiveness is a share, and the variance itself grew. The variance of the return hedged with Brent is #fixed(var-factor("Brent", "var_hedged"), d: 1) times as large after the closure as before it, and that of the unhedged return #fixed(var-factor("Brent", "var_unhedged"), d: 1) times. For WTI the factors are #fixed(var-factor("WTI", "var_hedged"), d: 1) and #fixed(var-factor("WTI", "var_unhedged"), d: 1). The hedge leaves almost all of this increase with the buyer. These are point
+*Residual risk.* Effectiveness is a share, and the variance itself grew. The variance of the return hedged with Brent is #fixed(var-factor("Brent", "var_hedged"), d: 1) times as large after the closure as before it, and that of the unhedged return #fixed(var-factor("Brent", "var_unhedged"), d: 1) times. For WTI the factors are #fixed(var-factor("WTI", "var_hedged"), d: 1) and #fixed(var-factor("WTI", "var_unhedged"), d: 1). The hedge leaves almost all of this increase with the buyer. These are point
 values without intervals.
 
 === The Ratio Through Time

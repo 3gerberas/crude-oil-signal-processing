@@ -486,7 +486,7 @@ Lagged changes in @eq-gain absorb part of this effect, because the last change o
 *Hedged return.* Someone who is exposed to the price of one asset can hold a futures position in another one, so that a gain on the second offsets a loss on the first. Let $r^s [n]$ be the return of the exposure and $r^f [n]$ the return of the futures on the same dates. With $h$ units of value in
 futures for each unit of exposure, what remains is
 $ r^h [n] = r^s [n] - h thin r^f [n]. $ <eq-hedged>
-The number $h$ is the hedge ratio.
+The number $h$ is the hedge ratio. The risk that remains after hedging is called residual risk. We measure the overall variability of the hedged return by its variance and assess its tail risk using value at risk (VaR) and expected shortfall (ES).
 
 *Best ratio.* The variance of the remainder is smallest at
 $ h^* = "Cov"(r^s, r^f) / "Var"(r^f), $ <eq-ratio>

@@ -18,8 +18,8 @@
   CROSS-CORRELATION ANALYSIS OF BRENT, \
   WTI AND SHANGHAI CRUDE OIL FUTURES]
 #v(8pt)
-#text(size: 14pt)[Price Cointegration and Hedging Risk Before and After \
-  the 2026 Strait of Hormuz Closure]
+#text(size: 14pt)[Cointegration, Hedge Effectiveness and Residual Risk \
+  Before and After the 2026 Strait of Hormuz Closure]
 #v(1cm)
 *Class* #h(0.4em) ET-E9
 #v(1fr)

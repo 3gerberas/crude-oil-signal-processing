@@ -247,3 +247,7 @@ A further check looked at what the code does with values that are not finite, at
 ## S-030 · December 28, 2026 · The repository is to be public
 
 The author decided to open this repository. Appendix A.1 had said that it is private and available on request, and now gives its address. The raw data stay out of it, and the archive of the main results is still given on request. The student ID was taken out of the title page, the proposal and the pilot, and `reports/build_thesis.py --student-id` adds it to the copy for the school. The two built PDFs of the pilot carried it and were left out, and its sources stay. Two remarks in the old decision log that dealt with the supervision and not with the study have the wording of the earlier public copy. No result and no other sentence of the thesis changed.
+
+## S-031 · December 28, 2026 · The second line of the title
+
+The author changed the second line of the title from "Price Cointegration and Hedging Risk Before and After the 2026 Strait of Hormuz Closure" to "Cointegration, Hedge Effectiveness and Residual Risk Before and After the 2026 Strait of Hormuz Closure". The first line stays. The title page and the README carry the new one. The text did not use the words "residual risk", so Section 2.8 now defines them as the risk that remains after hedging and names its measures, and the paragraph "Risk that remains" of Chapter 4 is now called "Residual risk". No result changed.
